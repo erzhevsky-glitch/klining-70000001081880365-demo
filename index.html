@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ЧистоМагия – уборка квартир в Хабаровске</title>
+<meta name="description" content="Уборка квартир «ЧистоМагия» в Хабаровске. Уборка квартиры, мойка окон и уборка после ремонта. Удобное время можно указать в заявке.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%273%27 width=%2726%27 height=%2726%27 rx=%276%27 fill=%27%23a7d3ed%27/%3E%3Cpath d=%27M9 16.5l5 5 9-10%27 fill=%27none%27 stroke=%27%23102b43%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Rubik:wght@500;600&display=swap">
+<link rel="stylesheet" href="vibe.css">
+<style>
+ .deal-proof { padding-block:clamp(3rem,7vw,8rem); }
+ .proof__grid { display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.05fr);align-items:center;gap:clamp(1.75rem,6vw,7rem); }
+ .proof__grid--reverse .proof__figure { order:-1; }
+ .proof__copy { display:grid;gap:1.2rem; }
+ .proof__copy .v-body { max-width:43ch; }
+ .proof__figure { margin:0; }
+ .proof__figure img { display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--v-radius); }
+ .proof__picks { margin:0;padding:0;list-style:none; }
+ .proof__picks li { border-bottom:1px solid var(--v-hair);padding:.7rem 0; }
+ .proof__picks li:first-child { border-top:1px solid var(--v-hair); }
+ .proof__figure figcaption { color:var(--v-ink-soft);font-size:var(--v-t-sm);margin-top:.6rem; }
+ .calc__form { display:grid;gap:.85rem;margin-top:1rem; }
+ .calc__form label { display:grid;gap:.25rem;font-size:var(--v-t-sm); }
+ .calc__form :is(select,input) { min-height:46px;width:100%;background:var(--v-surface);color:var(--v-ink);border:1px solid var(--v-hair-strong);border-radius:5px;padding:.5rem .7rem;font:inherit; }
+ .calc__form button { width:max-content;max-width:100%; }
+ .calc__sources { font-size:var(--v-t-sm);margin-top:1rem; }
+ .calc__sources p + p { margin-top:.5rem; }
+ .hero__visual-note { position:absolute;z-index:4;right:var(--v-gutter);top:7rem;padding:.3rem .65rem;font-size:.8rem;border-radius:4px;background:var(--v-canvas);color:var(--v-ink); }
+ #ceny { scroll-margin-top:7rem; }
+ @media(max-width:700px) { .proof__grid { grid-template-columns:1fr;gap:1.5rem; } .proof__grid--reverse .proof__figure { order:0; } .hero__visual-note { top:6.5rem; } }
+ @media(prefers-reduced-motion:reduce) { .hero__visual-note { top:7rem; } }
+ 
+  html, body { margin: 0; background: #edf2f7; }
+
+  /* ---- тема: шесть цветов, два шрифта ------------------------------------ */
+  .v-page {
+    --v-canvas: #edf2f7; --v-surface: #ffffff;
+    --v-ink: #14243a; --v-ink-soft: #506179;           /* 5,2:1 на холсте */
+    --v-accent: #a7d3ed; --v-accent-ink: #102b43;      /* кнопка 8,1:1 */
+    --v-accent-deep: #1a597d;                          /* мелкий акцентный текст, 5,7:1 */
+    --v-font-display: "Rubik", "Segoe UI", system-ui, sans-serif;
+    --v-font-text: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --v-shadow-color: 20 28 36;
+    --v-e1: 0 1px 2px rgb(var(--v-shadow-color) / .08), 0 8px 22px rgb(var(--v-shadow-color) / .10);
+    --v-e2: 0 2px 6px rgb(var(--v-shadow-color) / .10), 0 22px 54px rgb(var(--v-shadow-color) / .16);
+    --v-radius: 6px;
+    --v-track-tight: -0.02em;
+    /* мелкие кегли не ниже 13 и 15 px */
+    --v-t-xs: clamp(0.8125rem, 0.79rem + 0.15vw, 0.85rem);
+    --v-t-sm: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  }
+  @media (max-width: 860px) { .v-page { --v-t-xs: 0.9375rem; } }  /* на телефоне мелкий кегль не ниже 15 px */
+  .v-page .v-display { font-weight: 600; }
+  .v-page .v-btn { font-size: var(--v-t-base); }
+  .v-page .v-lede { color: var(--v-ink); }
+  .nowrap { white-space: nowrap; }
+
+  /* ---- галочка: одна форма на всю страницу (ячейки акта, марка, штамп) ---- */
+  .tick { position: relative; display: inline-block; width: 1.75rem; height: 1.75rem; border-radius: 4px; flex: none; }
+  .tick::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--v-accent); }
+  .tick::after { content: ""; position: absolute; left: 36%; top: 18%; width: 22%; height: 46%; border: solid var(--v-accent-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  /* ---- шапка: марка, счётчик акта (фирменный ход), одна кнопка ------------- */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--v-6);
+    padding: var(--v-3) var(--v-gutter); background: rgb(237 242 247 / .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--v-hair); }
+  .bar__mark { font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-base); text-decoration: none; display: inline-flex; align-items: center; gap: .5em; white-space: nowrap; }
+  .bar__mark .tick { width: 1.1rem; height: 1.1rem; border-radius: 3px; }
+  .bar__act { display: flex; align-items: center; gap: var(--v-3); justify-self: center; width: min(100%, 30rem); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .bar__count { font-family: var(--v-font-display); font-weight: 500; color: var(--v-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar__line { flex: 1; height: 2px; border-radius: 1px; background: var(--v-hair-strong); position: relative; overflow: hidden; }
+  .bar__line b { position: absolute; inset: 0; background: var(--v-accent); transform-origin: left; transform: scaleX(var(--n, 0)); transition: transform .25s var(--v-ease-out); }
+  .bar__done { display: none; color: var(--v-accent-deep); font-weight: 600; white-space: nowrap; }
+  .bar.is-done .bar__done { display: inline; }
+  .bar .v-btn { padding: .75em 1.3em; }
+  @media (max-width: 860px) {
+    .bar { gap: var(--v-3); }
+    .bar__label { display: none; }
+    .bar__act { width: auto; justify-self: stretch; }
+    .bar .v-btn { padding: .65em 1em; font-size: var(--v-t-sm); }
+  }
+  @media (max-width: 600px) {
+    .bar__mark span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .bar__mark .tick { width: 1.4rem; height: 1.4rem; }
+    .bar__done { display: none !important; }
+  }
+
+  /* ---- 1 · hero: кухня после уборки на весь экран, оффер внизу слева -------- */
+  .hero__img picture, .hero__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* скрим светлый, углом: текст ложится на пустую стену и пол, заложенные в промпте */
+  .hero__scrim { background: radial-gradient(130% 100% at 0% 100%, rgb(237 242 247 / .94) 0%, rgb(237 242 247 / .8) 34%, rgb(237 242 247 / .35) 60%, transparent 78%); }
+  .hero__copy, .hero__turn { max-width: min(44rem, 58vw); }
+  .hero__label { font-size: var(--v-t-sm); font-weight: 500; color: var(--v-accent-deep); margin-bottom: var(--v-4); }
+  .hero__copy h1 { font-size: clamp(2.4rem, 1.2rem + 3.4vw, 5rem); line-height: .98; }
+  .hero__copy .v-lede { margin-top: var(--v-5); max-width: 40ch; }
+  .hero__cta { margin-top: var(--v-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-6); }
+  .hero__hint { font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 30ch; }
+  .hero__turn .v-lede { margin-top: var(--v-4); max-width: 44ch; }
+  @media (max-width: 860px) {
+    .hero__scrim { background: linear-gradient(to top, rgb(237 242 247 / .97) 0%, rgb(237 242 247 / .92) 38%, rgb(237 242 247 / .55) 62%, transparent 82%); }
+    .hero__copy, .hero__turn { max-width: none; }
+    .hero__copy h1 { font-size: clamp(1.8rem, 1.2rem + 2.8vw, 2.4rem); line-height: 1.04; }
+    .hero__copy .v-lede, .hero__turn .v-lede { font-size: var(--v-t-base); margin-top: var(--v-4); }
+    .hero__cta { margin-top: var(--v-5); flex-direction: column; align-items: flex-start; gap: var(--v-3); }
+    .hero__label { margin-bottom: var(--v-3); }
+  }
+
+  /* ---- 2 · «всё» – это не список ------------------------------------------- */
+  .vsyo__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--v-6) var(--v-9); align-items: start; }
+  .vsyo__big { font-family: var(--v-font-display); font-weight: 600; font-size: clamp(6rem, 17vw, 15rem); line-height: .85; letter-spacing: -.05em;
+    color: color-mix(in oklab, var(--v-ink) 10%, transparent); user-select: none; }
+  .vsyo__big s { text-decoration-color: var(--v-accent); text-decoration-thickness: .06em; }
+  .vsyo__copy { display: flex; flex-direction: column; gap: var(--v-5); }
+  .vsyo__copy .v-body { color: var(--v-ink-soft); }
+  .lines li { display: grid; gap: var(--v-1); padding: var(--v-4) 0; border-top: 1px solid var(--v-hair); }
+  .lines li:last-child { border-bottom: 1px solid var(--v-hair); }
+  .lines b { font-weight: 600; }
+  .lines span { color: var(--v-ink-soft); font-size: var(--v-t-sm); }
+  @media (max-width: 860px) {
+    .vsyo__grid { grid-template-columns: 1fr; gap: var(--v-4); }
+    .vsyo__big { font-size: clamp(5rem, 30vw, 8rem); }
+  }
+
+  /* ---- 3 · акт приёмки: четыре зоны, у каждой фото и таблица П / Г / Р ------ */
+  .akt__head { max-width: 62rem; display: flex; flex-direction: column; gap: var(--v-5); margin-bottom: var(--v-7); }
+  .akt__head .v-body { color: var(--v-ink-soft); }
+  .akt__head .v-body b { color: var(--v-ink); font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--v-3) var(--v-6); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .legend li { display: inline-flex; align-items: center; gap: var(--v-2); }
+  .legend b, .chk__cols b, .rows__col { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--v-hair-strong); border-radius: 4px;
+    font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-sm); color: var(--v-ink); flex: none; }
+  .zone { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: var(--v-6) var(--v-9); padding: var(--v-7) 0 var(--v-8); border-top: 1px solid var(--v-hair-strong); }
+  .zone__head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: var(--v-4); }
+  .zone__num { font-family: var(--v-font-display); font-weight: 500; color: var(--v-accent-deep); font-size: var(--v-t-lg); font-variant-numeric: tabular-nums; }
+  .zone__count { margin-left: auto; color: var(--v-ink-soft); font-size: var(--v-t-sm); white-space: nowrap; }
+  .zone__fig { position: sticky; top: 5.5rem; border-radius: var(--v-radius); overflow: hidden; box-shadow: var(--v-e1); background: var(--v-surface); }
+  .zone__fig img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .zone__fig figcaption { padding: var(--v-3) var(--v-4) var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); text-wrap: pretty; }
+  .chk { display: flex; flex-direction: column; }
+  .chk__cols { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--v-5); align-items: end; padding-bottom: var(--v-2); font-size: var(--v-t-xs); color: var(--v-ink-soft); letter-spacing: var(--v-track-wide); text-transform: uppercase; }
+  .chk__cols span:last-child { display: grid; grid-template-columns: repeat(3, 1.75rem); gap: var(--v-2); }
+  .chk__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--v-5); align-items: center; padding: var(--v-3) 0; border-top: 1px solid var(--v-hair); }
+  .chk__row:last-child { border-bottom: 1px solid var(--v-hair); }
+  .chk__text { display: flex; gap: var(--v-3); align-items: baseline; }
+  .chk__n { color: var(--v-ink-soft); font-size: var(--v-t-xs); font-variant-numeric: tabular-nums; min-width: 1.6em; }
+  .chk__text small { display: block; color: var(--v-ink-soft); font-size: var(--v-t-sm); }
+  .chk__cells { display: grid; grid-template-columns: repeat(3, 1.75rem); gap: var(--v-2); }
+  .chk__cells i { position: relative; display: block; width: 1.75rem; height: 1.75rem; border-radius: 4px; border: 1px solid var(--v-hair-strong); background: var(--v-surface); }
+  .chk__cells i.n { border-color: var(--v-hair); background: transparent; }
+  .chk__cells i.n::after { content: ""; position: absolute; left: .5rem; right: .5rem; top: 50%; height: 1px; background: var(--v-hair-strong); }
+  /* галочка проставляется от --v-p зоны (класс is-on пишет свой JS): заливка мятой .6 → 1, потом штрих */
+  .chk__cells i.y::before { content: ""; position: absolute; inset: -1px; border-radius: 4px; background: var(--v-accent); opacity: 0; transform: scale(.6);
+    transition: opacity .26s var(--v-ease-out), transform .26s var(--v-ease-out); }
+  .chk__cells i.y::after { content: ""; position: absolute; left: 36%; top: 16%; width: 22%; height: 46%; border: solid var(--v-accent-ink); border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(.4); opacity: 0; transition: opacity .2s var(--v-ease-out) .08s, transform .2s var(--v-ease-out) .08s; }
+  .chk__cells i.y:nth-child(2)::before, .chk__cells i.y:nth-child(2)::after { transition-delay: .06s, .06s; }
+  .chk__cells i.y:nth-child(3)::before, .chk__cells i.y:nth-child(3)::after { transition-delay: .12s, .12s; }
+  .chk__cells i.y:nth-child(2)::after { transition-delay: .14s; }
+  .chk__cells i.y:nth-child(3)::after { transition-delay: .2s; }
+  .chk__row.is-on i.y::before { opacity: 1; transform: none; }
+  .chk__row.is-on i.y::after { opacity: 1; transform: rotate(45deg) scale(1); }
+  @media (max-width: 860px) {
+    .zone { grid-template-columns: 1fr; gap: var(--v-5); padding: var(--v-6) 0 var(--v-7); }
+    .zone__fig { position: static; }
+    .zone__fig img { aspect-ratio: 4 / 3; }
+    .chk__row, .chk__cols { gap: var(--v-4); }
+    .legend b, .chk__cols b, .rows__col, .chk__cells i, .chk__cells, .chk__cols span:last-child { --c: 1.6rem; }
+    .chk__cells, .chk__cols span:last-child { grid-template-columns: repeat(3, var(--c)); gap: var(--v-1); }
+    .chk__cells i, .chk__cols b, .legend b { width: var(--c); height: var(--c); }
+    .chk__text { font-size: var(--v-t-sm); }
+  }
+
+  /* ---- 4 · как проходит: фото на весь экран, четыре реплики-шага ------------ */
+  .kak__scrim { background: radial-gradient(120% 100% at 0% 100%, rgb(237 242 247 / .95) 0%, rgb(237 242 247 / .82) 36%, rgb(237 242 247 / .35) 62%, transparent 80%); }
+  .kak__title { position: absolute; z-index: 3; top: calc(4.6rem + var(--v-4)); left: var(--v-gutter); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); }
+  .kak__step { max-width: min(40rem, 50vw); }
+  .kak__n { display: block; font-family: var(--v-font-display); font-weight: 500; color: var(--v-accent-deep); font-size: var(--v-t-sm); font-variant-numeric: tabular-nums; margin-bottom: var(--v-3); }
+  .kak__step .v-lede { margin-top: var(--v-4); max-width: 40ch; }
+  /* указатель шагов: плотность от --v-p акта, чистый CSS */
+  .kak__index { position: absolute; z-index: 3; right: var(--v-gutter); bottom: clamp(3rem, 12vh, 9rem); display: flex; flex-direction: column; gap: var(--v-2); text-align: right; font-size: var(--v-t-sm); font-variant-numeric: tabular-nums; }
+  .kak__index span { color: var(--v-ink); opacity: calc(.32 + .68 * clamp(0, (var(--v-p, 0) - var(--lo)) * 25, 1) * clamp(0, (var(--hi) - var(--v-p, 0)) * 25, 1)); }
+  .kak__index span:nth-child(1) { --lo: -1; --hi: .28; }
+  .kak__index span:nth-child(2) { --lo: .28; --hi: .54; }
+  .kak__index span:nth-child(3) { --lo: .54; --hi: .78; }
+  .kak__index span:nth-child(4) { --lo: .78; --hi: 2; }
+  @media (max-width: 860px) {
+    .kak__scrim { background: linear-gradient(to top, rgb(237 242 247 / .97) 0%, rgb(237 242 247 / .92) 40%, rgb(237 242 247 / .5) 64%, transparent 84%); }
+    .kak__step { max-width: none; }
+    .kak__step .v-lede { font-size: var(--v-t-base); }
+    .kak__index { display: none; }
+  }
+
+  /* ---- 5 · виды уборки и цена по метражу ------------------------------------ */
+  .ceny__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--v-8) var(--v-9); align-items: start; }
+  .ceny__head { display: flex; flex-direction: column; gap: var(--v-5); align-items: flex-start; }
+  .ceny__head .v-body { color: var(--v-ink-soft); max-width: 44ch; }
+  .example { width: 100%; max-width: 30rem; padding: var(--v-5); border-radius: var(--v-radius); background: var(--v-surface); box-shadow: var(--v-e1), var(--v-edge); display: flex; flex-direction: column; gap: var(--v-2); }
+  .example__title { font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); font-weight: 500; }
+  .example__text { font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); line-height: 1.3; text-wrap: pretty; }
+  .example__note { font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .rows--ceny li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: var(--v-1) var(--v-4); padding: var(--v-5) 0; border-top: 1px solid var(--v-hair); align-items: baseline; }
+  .rows--ceny li:last-child { border-bottom: 1px solid var(--v-hair); }
+  .rows--ceny .rows__col { grid-row: 1 / span 3; align-self: start; }
+  .rows--ceny h3 { grid-column: 2; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); letter-spacing: var(--v-track-normal); line-height: 1.15; }
+  .rows--ceny p { grid-column: 2; color: var(--v-ink-soft); font-size: var(--v-t-sm); max-width: 44ch; }
+  .rows--ceny .price { grid-column: 3; grid-row: 1; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); white-space: nowrap; text-align: right; }
+  .rows--ceny .min { grid-column: 3; grid-row: 2; font-size: var(--v-t-sm); color: var(--v-ink-soft); white-space: nowrap; text-align: right; }
+  @media (max-width: 860px) {
+    .ceny__grid { grid-template-columns: 1fr; gap: var(--v-7); }
+    .rows--ceny li { grid-template-columns: 1.6rem minmax(0, 1fr); }
+    .rows--ceny .price, .rows--ceny .min { grid-column: 2; grid-row: auto; text-align: left; }
+    .rows--ceny .price { font-size: var(--v-t-base); margin-top: var(--v-1); }
+  }
+
+  /* ---- 6 · кто приезжает и чем моем + отзывы с Яндекс.Карт (слоты) ----------- */
+  .kto__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--v-8) var(--v-9); align-items: center; }
+  .kto__fig { border-radius: var(--v-radius); overflow: hidden; box-shadow: var(--v-e2); background: var(--v-surface); }
+  .kto__fig img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; }
+  .kto__fig figcaption { padding: var(--v-3) var(--v-4) var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); text-wrap: pretty; }
+  .kto__fig figcaption b { color: var(--v-ink); font-weight: 500; }
+  .facts { margin-top: var(--v-6); }
+  .facts li { padding: var(--v-4) 0; border-top: 1px solid var(--v-hair); display: grid; gap: var(--v-1); }
+  .facts li:last-child { border-bottom: 1px solid var(--v-hair); }
+  .facts b { font-weight: 600; }
+  .facts span { color: var(--v-ink-soft); font-size: var(--v-t-sm); text-wrap: pretty; }
+  @media (max-width: 860px) { .kto__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
+
+  @property --r { syntax: "<number>"; inherits: false; initial-value: 0; }
+  .reviews { margin-top: var(--v-10); }
+  .reviews__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--v-6) var(--v-8); align-items: end; margin-bottom: var(--v-7); }
+  .reviews__rating { display: grid; grid-template-columns: auto auto; gap: var(--v-1) var(--v-4); align-items: center; font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .reviews__num { grid-row: 1 / span 2; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-xl); line-height: 1; color: var(--v-ink); }
+  .reviews__rating a { color: var(--v-ink); }
+  /* звёзды без картинок: пять фигур, заливка по --r (0..5) */
+  .reviews__stars { --size: 1.1rem; display: inline-block; width: calc(var(--size) * 5); height: var(--size);
+    background: linear-gradient(90deg, var(--v-accent) calc(var(--r, 0) / 5 * 100%), var(--v-hair-strong) 0);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x; }
+  .reviews__stars--sm { --size: .8rem; vertical-align: middle; }
+  .reviews__list { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--v-6); align-items: start; }
+  .reviews__item { padding-top: var(--v-5); border-top: 1px solid var(--v-hair); }
+  .reviews__item--big .reviews__text { font-size: var(--v-t-lg); line-height: 1.4; }
+  .reviews__text { text-wrap: pretty; }
+  .reviews__meta { margin-top: var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .reviews__meta b { color: var(--v-ink); font-weight: 600; }
+  @media (max-width: 860px) { .reviews { margin-top: var(--v-9); } .reviews__list { grid-template-columns: 1fr; } .reviews__head { grid-template-columns: 1fr; align-items: start; margin-bottom: var(--v-6); } }
+
+  /* ---- 7 · финал: акт принят, расчёт --------------------------------------- */
+  .fin__inner { height: 100%; width: min(100% - 2 * var(--v-gutter), 76rem); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--v-8); align-items: end;
+    padding: 6rem 0 clamp(5.5rem, 15vh, 8.5rem); }
+  .fin__stamp { display: inline-flex; align-items: center; gap: .6em; padding: .4em .95em .4em .45em; border: 1px solid var(--v-hair-strong); border-radius: 999px; font-size: var(--v-t-sm); color: var(--v-ink-soft); margin-bottom: var(--v-6); background: var(--v-surface); }
+  .fin__stamp .tick { width: 1.4rem; height: 1.4rem; }
+  .fin__stamp b { color: var(--v-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .fin__copy h2 { font-size: clamp(2.2rem, 1.2rem + 3vw, 4.4rem); line-height: 1; }
+  .fin__copy .v-lede { margin-top: var(--v-5); max-width: 40ch; }
+  .fin__copy .v-btn { margin-top: var(--v-6); }
+  .fin__meta { display: grid; gap: var(--v-2); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .fin__tel { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-xl); color: var(--v-ink); }
+  .fin__msg { display: flex; flex-wrap: wrap; gap: var(--v-4); }
+  .fin__msg a { display: inline-flex; align-items: center; min-height: 44px; color: var(--v-ink); font-weight: 500; }
+  .fin__meta b { color: var(--v-ink); font-weight: 500; }
+  .foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: var(--v-4) var(--v-gutter); display: flex; justify-content: space-between; gap: var(--v-2) var(--v-4); flex-wrap: wrap;
+    border-top: 1px solid var(--v-hair); font-size: var(--v-t-xs); color: var(--v-ink-soft); }
+  @media (max-width: 860px) {
+    .fin__inner { grid-template-columns: 1fr; gap: var(--v-5); align-content: end; padding: 5rem 0 5.5rem; }
+    .fin__stamp { margin-bottom: var(--v-4); }
+    .fin__copy h2 { font-size: clamp(1.7rem, 1.2rem + 2.6vw, 2.2rem); line-height: 1.04; }
+    .fin__copy .v-lede { font-size: var(--v-t-base); margin-top: var(--v-3); }
+    .fin__copy .v-btn { margin-top: var(--v-4); }
+    .fin__tel { font-size: var(--v-t-lg); min-height: 40px; }
+    .fin__meta { gap: var(--v-1); }
+    .fin__msg a { min-height: 40px; }
+    .foot { padding: var(--v-3) var(--v-gutter); }
+    .foot__more { display: none; }
+  }
+
+  .bar__mark, .bar__mark:hover { color: var(--v-ink); }
+  .v-page :focus-visible { outline: 3px solid var(--v-accent-deep); outline-offset: 4px; }
+  .hero__scrim { background: linear-gradient(90deg, rgb(237 242 247 / .99) 0%, rgb(237 242 247 / .92) 30%, rgb(237 242 247 / .36) 57%, transparent 78%); }
+  .hero__turn .v-btn { margin-top: var(--v-5); }
+  .kak__title { background: var(--v-canvas); color: var(--v-ink); border-radius: 4px; padding: .3em .6em; text-transform: none; letter-spacing: normal; }
+  .report .vsyo__grid { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .report__visual { margin: 0; }
+  .report__frame { position: relative; overflow: hidden; background: var(--v-surface); border: 1px solid var(--v-hair); border-radius: 8px; box-shadow: var(--v-e1); }
+  .report__frame img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
+  .report__tags { position:absolute; inset:.65rem .65rem auto; display:flex; justify-content:space-between; pointer-events:none; }
+  .report__tags span { padding:.25rem .6rem; background:var(--v-ink); color:var(--v-surface); font-size:.875rem; border-radius:4px; }
+  .report__visual figcaption { margin-top:.65rem; color:var(--v-ink-soft); font-size:var(--v-t-sm); }
+  .report__controls { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .report__controls button { min-height:44px; padding:.45rem .9rem; border:1px solid var(--v-hair-strong); border-radius:5px; background:var(--v-surface); color:var(--v-ink); font:inherit; cursor:pointer; }
+  .report__controls button[aria-pressed="true"] { color:var(--v-accent-ink); background:var(--v-accent); border-color:var(--v-accent); }
+  .report__copy .v-body { max-width:37ch; }
+  .report__copy a { align-self:start; }
+  .chk.chk--example .chk__cells { grid-template-columns:auto; }
+  .chk--example .chk__n { min-width:1.45em; }
+  .chk--example .chk__row { gap:var(--v-3); }
+  .rows--ceny .price { font-size:var(--v-t-base); }
+  .example__note a, .report__copy a { text-underline-offset:.19em; }
+  .fin__meta a { color:var(--v-ink); }
+  .media-source { color:var(--v-ink-soft); font-size:var(--v-t-sm); }
+  @media (max-width:860px) {
+    .hero__scrim { background:linear-gradient(to top, rgb(237 242 247 / .99) 12%, rgb(237 242 247 / .92) 40%, rgb(237 242 247 / .38) 68%, transparent 86%); }
+    .report .vsyo__grid { grid-template-columns:1fr; }
+    .bar__mark span { position:static; width:auto; height:auto; overflow:visible; clip:auto; }
+    .bar { grid-template-columns:minmax(0, 1fr) auto; }
+    .bar__act { grid-column:1/-1; grid-row:2; gap:.5rem; font-size:.8rem; }
+    .bar__mark { font-size:clamp(.84rem,3.8vw,1rem); white-space:normal; }
+    .bar .v-btn { font-size:.85rem; white-space:nowrap; }
+    .kak__title { top: 6.4rem; }
+  }
+  @media (max-height:740px) and (max-width:860px) {
+    .fin__inner { padding-bottom:4rem; gap:1rem; }
+    .fin__stamp { margin-bottom:.6rem; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .v-page *, .v-page *::before, .v-page *::after { transition-duration:.01ms !important; }
+    .v-page [data-v-act="pin"], .v-page [data-v-stage] { height:auto; }
+    .v-page [data-v-stage] { position:relative; }
+    .v-page [data-v-cue] { pointer-events:auto; }
+    .hero__img { position:relative; height:clamp(14rem, 40svh, 30rem); margin-top:6.25rem; }
+    .hero__scrim, .kak__scrim, .kak .v-fill, .kak__index { display:none; }
+    .hero .v-copy, .kak .v-copy { position:relative; inset:auto; margin:0 var(--v-gutter); padding:2rem 0; }
+    .hero__turn, .kak__step { border-top:1px solid var(--v-hair); }
+    .kak__title { position:relative; inset:auto; margin:1rem var(--v-gutter) 0; padding:.3em 0; }
+    .fin__inner { padding-top:4rem; }
+  }
+
+</style>
+</head>
+<body>
+<div class="v-page">
+
+  <header class="bar" id="bar">
+    <a class="bar__mark" href="#hero"><i class="tick" aria-hidden="true"></i><span>ЧистоМагия</span></a>
+    <div class="bar__act" aria-label="Просмотр чек-листа">
+      <span class="bar__label">Чек-лист</span>
+      <span class="bar__count"><b id="cnt">0</b> / <span data-total>12</span></span>
+      <span class="bar__line" aria-hidden="true"><b></b></span>
+      <span class="bar__done">просмотрено</span>
+    </div>
+    <a class="v-btn" href="#ceny">Рассчитать уборку</a>
+  </header>
+  <main>
+    <section class="hero" id="hero" data-v-act="pin" data-v-span="2" aria-label="Уборка квартир в Хабаровске">
+      <div data-v-stage>
+        <div class="v-fill hero__img"><picture>
+          <source media="(max-width: 700px)" srcset="assets/hero-m.webp">
+          <img src="assets/hero.webp" width="1920" height="1080" alt="" srcset="assets/hero-1200.webp 1200w, assets/hero.webp 1920w" sizes="100vw" fetchpriority="high">
+        </picture></div>
+        <span class="hero__visual-note">Иллюстрация</span><div class="v-scrim hero__scrim" aria-hidden="true"></div>
+        <div class="v-copy v-copy--lead hero__copy" data-v-cue="0 0.45 0 0.1">
+          <p class="hero__label">ЧистоМагия</p>
+          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Уборка квартир «ЧистоМагия» в Хабаровске</h1>
+          <p class="v-lede">Уборка квартиры, мойка окон и уборка после ремонта. Удобное время можно указать в заявке.</p>
+          <div class="hero__cta"><a class="v-btn" href="#ceny">Рассчитать уборку</a></div>
+        </div>
+        <div class="v-copy v-copy--lead hero__turn" data-v-cue="0.45 1 0.08 0">
+          <h2 class="v-display v-display--lg">Выберите день и укажите нужные зоны</h2>
+          <p class="v-lede">Окна, балкон или квартира целиком – перечислите то, что нужно убрать.</p>
+          <a class="v-btn v-btn--ghost" href="#ceny">Смотреть услуги</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section v-section--tight deal-proof" id="vsyo" data-v-act="flow" aria-labelledby="proof-title">
+   <div class="v-wrap proof__grid proof__grid--reverse">
+    <div class="proof__copy" data-v-in>
+      <h2 id="proof-title" class="v-display v-display--lg">Клиенты отмечают пунктуальность</h2>
+      <p class="v-body">В отзыве об уборке квартиры отдельно отметили, что команда приехала к назначенному времени.</p>
+      <ul class="proof__picks"><li>Уборка квартиры</li><li>Окна и балкон</li><li>После ремонта</li></ul>
+    </div>
+    <figure class="proof__figure"><img src="assets/feature.webp" alt=""  loading="lazy" decoding="async"><figcaption>Иллюстрация интерьера</figcaption></figure>
+   </div>
+ </section>
+
+    <section class="v-section akt" id="akt" aria-labelledby="check-title">
+      <div class="v-wrap">
+        <header class="akt__head" data-v-in>
+          <h2 class="v-display v-display--lg" id="check-title">Что обсудить перед уборкой</h2>
+          <p class="v-body"><b>Пример чек-листа для согласования.</b> Отметьте приоритеты по четырём зонам. Итоговый состав работ уточните при расчёте.</p>
+        </header>
+
+        <article class="zone" id="zona-kuhnya" data-v-act="flow" aria-label="Кухня">
+          <div class="zone__head">
+            <span class="zone__num">01</span>
+            <h3 class="v-display v-display--md">Кухня</h3>
+          </div>
+          <figure class="zone__fig" data-v-reveal="left" data-v-reveal-at="0.07 0.27">
+            <img src="assets/kitchen.webp" width="1000" height="1333" alt="Иллюстрация уборки варочной панели" loading="lazy" decoding="async">
+            <figcaption>Иллюстрация зоны</figcaption>
+          </figure>
+          <ol class="chk chk--example" data-v-in data-v-stagger="40">
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">1</span>Столешница и фартук</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">2</span>Фасады</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">3</span>Пол и бытовая техника</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+          </ol>
+        </article>
+
+        <article class="zone" id="zona-sanuzel" data-v-act="flow" aria-label="Санузел">
+          <div class="zone__head">
+            <span class="zone__num">02</span>
+            <h3 class="v-display v-display--md">Санузел</h3>
+          </div>
+          <figure class="zone__fig" data-v-reveal="up" data-v-reveal-at="0.07 0.27">
+            <img src="assets/bath.webp" width="1000" height="1333" alt="Иллюстрация мойки душевого стекла" loading="lazy" decoding="async">
+            <figcaption>Иллюстрация зоны</figcaption>
+          </figure>
+          <ol class="chk chk--example" data-v-in data-v-stagger="40">
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">4</span>Сантехника</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">5</span>Зеркало</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">6</span>Пол и поверхности</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+          </ol>
+        </article>
+
+        <article class="zone" id="zona-komnaty" data-v-act="flow" aria-label="Комнаты">
+          <div class="zone__head">
+            <span class="zone__num">03</span>
+            <h3 class="v-display v-display--md">Комнаты</h3>
+          </div>
+          <figure class="zone__fig" data-v-reveal="right" data-v-reveal-at="0.07 0.27">
+            <img src="assets/room.webp" width="1000" height="1333" alt="Иллюстрация уборки комнаты пылесосом" loading="lazy" decoding="async">
+            <figcaption>Иллюстрация зоны</figcaption>
+          </figure>
+          <ol class="chk chk--example" data-v-in data-v-stagger="40">
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">7</span>Открытые поверхности</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">8</span>Пол и плинтусы</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">9</span>Зоны под мебелью</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+          </ol>
+        </article>
+
+        <article class="zone" id="zona-prihozhaya" data-v-act="flow" aria-label="Прихожая">
+          <div class="zone__head">
+            <span class="zone__num">04</span>
+            <h3 class="v-display v-display--md">Прихожая</h3>
+          </div>
+          <figure class="zone__fig" data-v-reveal="up" data-v-reveal-at="0.07 0.27">
+            <img src="assets/hall.webp" width="1000" height="1333" alt="Иллюстрация уборки пола в прихожей" loading="lazy" decoding="async">
+            <figcaption>Иллюстрация зоны</figcaption>
+          </figure>
+          <ol class="chk chk--example" data-v-in data-v-stagger="40">
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">10</span>Входная зона</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">11</span>Зеркало и дверные ручки</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+            <li class="chk__row"><span class="chk__text"><span class="chk__n">12</span>Пол и открытые поверхности</span><span class="chk__cells" aria-hidden="true"><i class="y"></i></span></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="kak" id="kak" data-v-act="pin" data-v-span="2.4" aria-label="Этапы заказа">
+      <div data-v-stage>
+        <div class="v-fill"><img src="assets/process.webp" width="1920" height="1080" alt="" srcset="assets/process-1200.webp 1200w, assets/process.webp 1920w" sizes="100vw" loading="lazy" decoding="async"></div>
+        <div class="v-scrim kak__scrim" aria-hidden="true"></div>
+        <p class="kak__title">Как заказать уборку</p>
+        
+        <div class="v-copy v-copy--lead kak__step" data-v-cue="0 0.28 0 0.05">
+          <span class="kak__n">1 / 4 · Заявка</span><h2 class="v-display v-display--lg">Опишите, что нужно убрать</h2><p class="v-lede">Выберите услугу, укажите площадь квартиры и желаемый день.</p>
+        </div>
+        <div class="v-copy v-copy--lead kak__step" data-v-cue="0.28 0.54 0.05 0.05">
+          <span class="kak__n">2 / 4 · Объём</span><h2 class="v-display v-display--lg">Уточните состав уборки</h2><p class="v-lede">Сообщите число окон и уточните, нужно ли вымыть остекление балкона.</p>
+        </div>
+        <div class="v-copy v-copy--lead kak__step" data-v-cue="0.54 0.78 0.05 0.05">
+          <span class="kak__n">3 / 4 · Договорённость</span><h2 class="v-display v-display--lg">Согласуйте цену и время</h2><p class="v-lede">Спросите в WhatsApp, какие работы войдут в расчёт и на какой день можно договориться.</p>
+        </div>
+        <div class="v-copy v-copy--lead kak__step" data-v-cue="0.78 1 0.05 0">
+          <span class="kak__n">4 / 4 · Приёмка</span><h2 class="v-display v-display--lg">Проверьте нужные зоны</h2><p class="v-lede">После уборки пройдитесь по тем помещениям и поверхностям, которые согласовали при заказе.</p>
+        </div>
+        <div class="kak__index" aria-hidden="true"><span>1 Заявка</span><span>2 Объём</span><span>3 Договорённость</span><span>4 Приёмка</span></div>
+      </div>
+    </section>
+
+    <section class="v-section v-section--tight ceny" id="ceny" data-v-act="flow" aria-labelledby="prices-title">
+ <div class="v-wrap ceny__grid">
+  <div class="ceny__head">
+   <h2 id="prices-title" class="v-display v-display--lg">Услуги и расчёт</h2>
+   <p class="v-body">Укажите услугу и площадь. Откроется WhatsApp с готовым запросом стоимости.</p>
+   <form class="calc__form" id="quote-form" data-contact="https://wa.me/79990801118">
+    <label>Вид работ <select name="service"><option>Уборка квартиры</option><option>Мойка окон и балкона</option><option>Уборка после ремонта</option></select></label>
+    <label>Площадь квартиры, м² <input name="area" type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="Например, 45"></label>
+    <button class="v-btn" type="submit">Рассчитать уборку</button>
+   </form>
+   <noscript><a class="v-btn" href="https://wa.me/79990801118?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21+%D0%A5%D0%BE%D1%87%D1%83+%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C+%D1%83%D0%B1%D0%BE%D1%80%D0%BA%D1%83+%D0%B2+%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B5.+%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C%3A+___+%D0%BC%C2%B2.+%D0%A3%D1%81%D0%BB%D1%83%D0%B3%D0%B0%3A+___.+%D0%96%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%D0%B0%D1%8F+%D0%B4%D0%B0%D1%82%D0%B0%3A+___.+%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C+%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C+%D1%87%D1%82%D0%BE+%D0%B2%D1%85%D0%BE%D0%B4%D0%B8%D1%82+%D0%B8+%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE+%D1%8D%D1%82%D0%BE+%D0%B1%D1%83%D0%B4%D0%B5%D1%82+%D1%81%D1%82%D0%BE%D0%B8%D1%82%D1%8C." target="_blank" rel="noopener">Рассчитать уборку</a></noscript>
+   
+  </div>
+  <ul class="rows rows--ceny" data-v-in data-v-stagger="70">
+   <li><span class="rows__col" aria-hidden="true">01</span><h3>Уборка квартиры</h3><p>Опишите площадь и комнаты.</p><span class="price">По запросу</span></li><li><span class="rows__col" aria-hidden="true">02</span><h3>Мойка окон и балкона</h3><p>Укажите остекление и число окон.</p><span class="price">По запросу</span></li><li><span class="rows__col" aria-hidden="true">03</span><h3>Уборка после ремонта</h3><p>Укажите помещения и что нужно убрать.</p><span class="price">По запросу</span></li>
+  </ul>
+ </div>
+</section>
+
+    <section class="v-section kto" id="kto" data-v-act="flow" aria-labelledby="trust-title">
+      <div class="v-wrap">
+        <div class="kto__grid">
+          <figure class="kto__fig" data-v-reveal="left" data-v-reveal-at="0.12 0.5"><img src="assets/supplies.webp" alt=""  loading="lazy" decoding="async"><figcaption>Иллюстрация</figcaption></figure>
+          <div class="kto__copy" data-v-in>
+            <h2 class="v-display v-display--lg" id="trust-title">Что отмечают после уборки</h2><p class="v-body">В отзывах описаны уборка квартиры, мойка окон после ремонта и чистая кухня.</p>
+          </div>
+        </div>
+        <div class="reviews" aria-label="Отзывы в 2ГИС">
+          <div class="reviews__head" data-v-in>
+            <h2 class="v-display v-display--md">Отзывы в 2ГИС</h2>
+            <div class="reviews__rating">
+              <span class="reviews__num v-nums">5,0</span>
+              <span class="reviews__stars" style="--r: 5" role="img" aria-label="Рейтинг 5,0 из 5"></span>
+              <span>102 отзыва · <a href="https://2gis.ru/khabarovsk/firm/70000001081880365/tab/reviews" target="_blank" rel="noopener">Читать все отзывы</a></span>
+            </div>
+          </div>
+          <ul class="reviews__list" data-v-in data-v-stagger="70"><li class="reviews__item reviews__item--big"><p class="reviews__text">«Все быстро, в назначенное время и чисто!»</p><p class="reviews__meta"><b>Виталий Хабаров</b> · 19 ноября 2026 · <span class="reviews__stars reviews__stars--sm" style="--r: 5" role="img" aria-label="Оценка 5 из 5"></span></p></li><li class="reviews__item"><p class="reviews__text">«Кухня сияет чистотой!»</p><p class="reviews__meta"><b>Мира</b> · 15 ноября 2026 · <span class="reviews__stars reviews__stars--sm" style="--r: 5" role="img" aria-label="Оценка 5 из 5"></span></p></li><li class="reviews__item"><p class="reviews__text">«Заказывала мойку окон после ремонта.»</p><p class="reviews__meta"><b>Алена Санарова</b> · 14 октября 2026 · <span class="reviews__stars reviews__stars--sm" style="--r: 5" role="img" aria-label="Оценка 5 из 5"></span></p></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fin" id="raschet" data-v-act="pin" data-v-span="1.5" aria-label="Контакты для расчёта уборки">
+      <div data-v-stage>
+        <div class="fin__inner">
+          <div class="fin__copy" data-v-cue="0.04">
+            <h2 class="v-display">Рассчитайте уборку для своей квартиры</h2>
+            <p class="v-lede">Напишите, что нужно убрать, и укажите удобный день.</p>
+            <a class="v-btn" href="https://wa.me/79990801118?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21+%D0%A5%D0%BE%D1%87%D1%83+%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C+%D1%83%D0%B1%D0%BE%D1%80%D0%BA%D1%83+%D0%B2+%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B5.+%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C%3A+___+%D0%BC%C2%B2.+%D0%A3%D1%81%D0%BB%D1%83%D0%B3%D0%B0%3A+___.+%D0%96%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%D0%B0%D1%8F+%D0%B4%D0%B0%D1%82%D0%B0%3A+___.+%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C+%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C+%D1%87%D1%82%D0%BE+%D0%B2%D1%85%D0%BE%D0%B4%D0%B8%D1%82+%D0%B8+%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE+%D1%8D%D1%82%D0%BE+%D0%B1%D1%83%D0%B4%D0%B5%D1%82+%D1%81%D1%82%D0%BE%D0%B8%D1%82%D1%8C." target="_blank" rel="noopener">Рассчитать уборку</a>
+          </div>
+          <div class="fin__meta" data-v-cue="0.1">
+            <a class="fin__tel" href="tel:+79990801118">+7 (999) 080-11-18</a>
+            <a href="https://2gis.ru/khabarovsk/firm/70000001081880365/tab/reviews" target="_blank" rel="noopener">Хабаровск, выездная уборка</a>
+            <span>Ежедневно с 08:00 до 22:00</span>
+          </div>
+        </div>
+        <footer class="foot">
+          <span>ЧистоМагия</span>
+          <span>Уборка квартир в Хабаровске</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="vibe.js"></script>
+<script>
+  // На телефоне пины короче. data-v-span из CSS не поменять, поэтому правим атрибут до монтирования.
+  if (window.matchMedia('(max-width: 860px)').matches) {
+    document.getElementById('hero').setAttribute('data-v-span', '1.5');
+    document.getElementById('kak').setAttribute('data-v-span', '1.9');
+    document.getElementById('raschet').setAttribute('data-v-span', '1.3');
+  }
+  Vibe.mount(document.querySelector('.v-page'));
+
+  // Галочки отражают просмотр строки, в том числе при переходе по якорю или клавишей End.
+  (function () {
+    const bar = document.getElementById('bar');
+    const count = document.getElementById('cnt');
+    const rows = Array.from(document.querySelectorAll('.chk__row'));
+    document.querySelector('[data-total]').textContent = rows.length;
+    let frame = 0;
+    function updateProgress() {
+      frame = 0;
+      const readingLine = window.innerHeight * 0.62;
+      const viewed = rows.map(row => row.getBoundingClientRect().top <= readingLine);
+      rows.forEach((row, index) => row.classList.toggle('is-on', viewed[index]));
+      const total = viewed.filter(Boolean).length;
+      count.textContent = total;
+      bar.style.setProperty('--n', total / rows.length);
+      bar.classList.toggle('is-done', total === rows.length);
+    }
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateProgress);
+    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('load', scheduleUpdate);
+    document.fonts?.ready.then(scheduleUpdate);
+    scheduleUpdate();
+  })();
+</script>
+<script src="quote.js" defer></script>
+</body>
+</html>
